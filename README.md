@@ -402,20 +402,6 @@ Aplikasi juga menyediakan beberapa halaman utama:
 
 ---
 
-## Deployment dan Akses Aplikasi
-
-Aplikasi GeoMedis Surabaya telah di-deploy menggunakan Vercel dan terhubung dengan repository GitHub.
-
-**Website:** [GeoMedis Surabaya](GANTI_DENGAN_LINK_WEBSITE_VERCEL)
-
-**Source Code:** [GitHub Repository](https://github.com/aishaclrss/GeoMedis-Surabaya)
-
-Perubahan pada repository dapat digunakan sebagai dasar pembaruan aplikasi melalui integrasi deployment Vercel.
-
-Untuk penggunaan fitur yang memerlukan database PostGIS secara langsung, konfigurasi koneksi database harus tersedia dan dapat diakses dari lingkungan hosting.
-
----
-
 ## Batasan Penggunaan
 
 GeoMedis Surabaya merupakan proyek akademik yang dikembangkan untuk pembelajaran dan penerapan Infrastruktur Informasi Geospasial.
