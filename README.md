@@ -429,12 +429,3 @@ GeoMedis Surabaya merupakan bentuk penerapan teknologi informasi geospasial dala
 
 Melalui pemetaan interaktif, pengelolaan basis data spasial, dan penerapan fungsi analisis PostGIS, proyek ini diharapkan dapat memberikan gambaran mengenai hubungan antara persebaran fasilitas kesehatan, karakteristik wilayah, dan kondisi jaringan transportasi di Kota Surabaya.
 
-**GeoMedis Surabaya — Connecting Spatial Data with Healthcare Accessibility.**
-
----
-
-\<p align="center">
-&#x20; \<strong>Proyek Tugas Besar Infrastruktur Informasi Geospasial\</strong>\<br>
-&#x20; Departemen Teknik Geomatika\<br>
-&#x20; Institut Teknologi Sepuluh Nopember
-\</p>
