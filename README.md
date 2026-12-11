@@ -2,21 +2,6 @@
 
 ### WebGIS untuk Analisis Aksesibilitas Rumah Sakit dan Persebaran Layanan Kesehatan di Kota Surabaya
 
-\<p align="center">   \<img src="SHINY%20FOR%20PHYTON/01.%20DATA/Logo.png" width="110" alt="GeoMedis Surabaya Logo"> \</p>
-
-\<p align="center">   \<strong>Melihat persebaran. Mengukur keterjangkauan. Memahami akses layanan kesehatan melalui informasi geospasial.\</strong> \</p>
-
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python\&logoColor=white)" alt="Python">
-&#x20; \<img src="[https://img.shields.io/badge/Shiny_for_Python-WebGIS-16A6A1](https://img.shields.io/badge/Shiny_for_Python-WebGIS-16A6A1)" alt="Shiny for Python">
-&#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-PostGIS-336791?logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-PostGIS-336791?logo=postgresql\&logoColor=white)" alt="PostGIS">
-&#x20; \<img src="[https://img.shields.io/badge/Leaflet-Interactive_Map-199900?logo=leaflet&logoColor=white](https://img.shields.io/badge/Leaflet-Interactive_Map-199900?logo=leaflet\&logoColor=white)" alt="Leaflet">
-&#x20; \<img src="[https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel)" alt="Vercel">
-&#x20; \<img src="[https://img.shields.io/badge/License-MIT-green.svg](https://img.shields.io/badge/License-MIT-green.svg)" alt="MIT License">
-\</p>
-
----
-
 ## Tentang GeoMedis Surabaya
 
 Akses terhadap fasilitas pelayanan kesehatan tidak hanya ditentukan oleh keberadaan rumah sakit, tetapi juga oleh lokasi, kondisi jaringan jalan, jarak perjalanan, serta hambatan yang dapat memengaruhi waktu tempuh menuju fasilitas tersebut.
