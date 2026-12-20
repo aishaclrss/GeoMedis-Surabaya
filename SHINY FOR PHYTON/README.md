@@ -1,7 +1,5 @@
  <div align="center">
 
-<img src="01.%20DATA/Logo.png" alt="Logo GeoMedis Surabaya" width="125">
-
 # GEOMEDIS SURABAYA
 
 ### Mini Geoportal Rute Layanan Kesehatan dan Analisis Aksesibilitas Rumah Sakit
@@ -24,21 +22,19 @@
 
 ---
 
-# 1. About GeoMedis Surabaya
+# 1. About Project
 
-GeoMedis Surabaya merupakan aplikasi *Web Geographic Information System* (WebGIS) yang dikembangkan sebagai mini geoportal untuk mengintegrasikan informasi geospasial mengenai persebaran rumah sakit, aksesibilitas pelayanan kesehatan, jaringan transportasi, dan potensi hambatan perjalanan di Kota Surabaya.
+GeoMedis Surabaya merupakan aplikasi Web Geographic Information System (WebGIS) yang dikembangkan sebagai mini geoportal untuk mengintegrasikan informasi geospasial mengenai persebaran rumah sakit, aksesibilitas pelayanan kesehatan, jaringan transportasi, dan potensi hambatan perjalanan di Kota Surabaya.
 
 Proyek ini merupakan bagian dari Evaluasi Akhir Semester (EAS) mata kuliah Infrastruktur Informasi Geospasial (CM234971), Departemen Teknik Geomatika, Fakultas Teknik Sipil, Perencanaan, dan Kebumian, Institut Teknologi Sepuluh Nopember (ITS).
 
-Pengembangan sistem dilakukan dengan mengintegrasikan lima dataset spasial ke dalam basis data PostgreSQL/PostGIS. Data tersebut selanjutnya dimanfaatkan melalui fungsi analisis spasial, pemodelan rute perjalanan, visualisasi peta interaktif, dashboard, katalog fasilitas kesehatan, serta layanan interoperabilitas Open Geospatial Consortium (OGC).
+GeoMedis Surabaya mengintegrasikan lima dataset spasial ke dalam basis data PostgreSQL/PostGIS. Data tersebut dimanfaatkan melalui fungsi analisis spasial, pemodelan rute perjalanan, visualisasi peta interaktif, dashboard, katalog fasilitas kesehatan, serta layanan interoperabilitas Open Geospatial Consortium (OGC).
 
-GeoMedis Surabaya memiliki tiga fokus utama:
+Tiga fokus utama pengembangan:
 
-1. **Healthcare Distribution Analysis** — menganalisis persebaran rumah sakit dan ketimpangan ketersediaan fasilitas kesehatan pada 31 kecamatan.
-2. **Healthcare Accessibility Analysis** — mengidentifikasi rumah sakit terdekat, potensi hambatan perjalanan, dan estimasi waktu tempuh melalui jaringan jalan.
-3. **Geospatial Interoperability** — menyediakan layanan WMS dan WFS agar informasi geospasial dapat digunakan oleh aplikasi GIS lain, termasuk QGIS Desktop.
-
-Sistem ini dikembangkan untuk membantu penyajian informasi spasial yang lebih terstruktur dan mendukung pemahaman terhadap aksesibilitas pelayanan kesehatan di wilayah perkotaan.
+1. **Healthcare Distribution Analysis:** menganalisis persebaran rumah sakit dan ketimpangan ketersediaan fasilitas kesehatan pada 31 kecamatan.
+2. **Healthcare Accessibility Analysis:** mengidentifikasi rumah sakit terdekat, potensi hambatan perjalanan, dan estimasi waktu tempuh melalui jaringan jalan.
+3. **Geospatial Interoperability:** menyediakan layanan WMS dan WFS agar informasi geospasial dapat digunakan oleh aplikasi GIS lain, termasuk QGIS Desktop.
 
 # 2. Project Information
 
@@ -58,31 +54,44 @@ Sistem ini dikembangkan untuk membantu penyajian informasi spasial yang lebih te
 | Platform aplikasi | Shiny for Python |
 | Layanan geospasial | WMS dan WFS |
 
+## 2.1 Development Team
+
+| No. | Nama | NRP |
+|---|---|---|
+| 1 | Yurizka Salsabillah | 5016241034 |
+| 2 | Aisha Clarissa Suwono | 5016241053 |
+| 3 | Devya Laksmi Wardhani | 5016241075 |
+| 4 | Avisa Azalia | 5016241098 |
+
 # 3. System Workflow
 
 Pengembangan GeoMedis Surabaya dilakukan melalui tahapan pengumpulan data, standardisasi koordinat, pengolahan dan validasi geometri, pembangunan basis data spasial, analisis, pengembangan aplikasi, hingga publikasi layanan geospasial.
 
-## 3.1 Workflow Pengolahan Data
+## 3.1 Data Processing Workflow
 
 ```mermaid
 flowchart TD
-    A["Pengumpulan Data Spasial<br/>Kemenkes, BIG, OSM"] --> B["Prapengolahan Data<br/>Pemeriksaan atribut dan geometri"]
-    B --> C["Transformasi CRS<br/>EPSG:4326 ke EPSG:32749"]
-    C --> D["Validasi Geometri<br/>Normalisasi dan pemeriksaan"]
-    D --> E["PostgreSQL + PostGIS"]
-    E --> F["Primary Key dan Indeks GiST"]
-    F --> G["Fungsi Analisis Spasial"]
-    G --> H["Pengembangan WebGIS"]
-    H --> I["Publikasi WMS/WFS dan REST API"]
-    I --> J["Pengujian, QA, dan Evaluasi"]
+    A["Pengumpulan Data Spasial<br/>Kemenkes, BIG, OSM"]
+    B["Prapengolahan Data<br/>Pemeriksaan atribut dan geometri"]
+    C["Transformasi CRS<br/>EPSG:4326 ke EPSG:32749"]
+    D["Validasi Geometri<br/>Normalisasi dan pemeriksaan"]
+    E[("PostgreSQL + PostGIS")]
+    F["Primary Key dan Indeks GiST"]
+    G["Fungsi Analisis Spasial"]
+    H["Pengembangan WebGIS"]
+    I["Publikasi WMS/WFS dan REST API"]
+    J["Pengujian, QA, dan Evaluasi"]
+
+    A --> B --> C --> D --> E
+    E --> F --> G --> H --> I --> J
 ```
 
 ## 3.2 System Architecture
 
-Arsitektur sistem GeoMedis Surabaya terdiri atas beberapa komponen utama:
+Arsitektur sistem terdiri atas komponen utama berikut:
 
 - **Data Source:** dataset rumah sakit, kecamatan, jaringan jalan, titik bottleneck, dan jalur rel.
-- **Spatial Database:** PostgreSQL/PostGIS untuk penyimpanan dan pemrosesan data geospasial.
+- **Spatial Database:** PostgreSQL/PostGIS untuk penyimpanan dan pemrosesan data spasial.
 - **Backend:** Python dan Shiny for Python untuk mengelola logika aplikasi serta analisis.
 - **Frontend:** Shiny dan Leaflet.js untuk menyajikan antarmuka serta peta interaktif.
 - **External Services:** OSRM dan Open-Meteo untuk mendukung estimasi perjalanan dan informasi cuaca.
@@ -111,15 +120,15 @@ flowchart TB
     G --> I
 ```
 
-**Catatan implementasi:** GeoServer digunakan pada lingkungan pengembangan dan publikasi layer lokal. Pada deployment cloud, aplikasi juga menyediakan handler WMS/WFS bawaan untuk melayani permintaan OGC. Kedua mekanisme tersebut perlu dibedakan ketika melakukan konfigurasi dan pengujian.
+**Catatan:** GeoServer digunakan pada lingkungan pengembangan dan publikasi layer lokal. Pada deployment cloud, aplikasi juga menyediakan handler WMS/WFS bawaan. Mekanisme keduanya dibedakan dalam proses konfigurasi dan pengujian.
 
-# 4. Main Features
+# 4. Features of GeoMedis
 
 GeoMedis Surabaya menyediakan lima halaman utama yang terintegrasi.
 
 ## 4.1 Rute Layanan Kesehatan
 
-Halaman utama yang digunakan untuk menentukan lokasi asal, menemukan kandidat rumah sakit, dan menampilkan estimasi perjalanan.
+Halaman utama untuk menentukan lokasi asal, menemukan kandidat rumah sakit, dan menampilkan estimasi perjalanan.
 
 Fitur:
 - Peta interaktif Kota Surabaya.
@@ -136,8 +145,6 @@ Fitur:
 
 Menyajikan informasi distribusi rumah sakit berdasarkan wilayah administrasi kecamatan.
 
-Kriteria klasifikasi:
-
 | Jumlah rumah sakit | Kategori |
 |---|---|
 | ≥ 2 | Aman |
@@ -148,84 +155,74 @@ Dashboard dilengkapi informasi jumlah rumah sakit, luas wilayah, status zona, se
 
 ## 4.3 Katalog Rumah Sakit
 
-Direktori rumah sakit rujukan yang memuat:
-- Kode rumah sakit.
-- Nama rumah sakit.
-- Alamat.
-- Nomor telepon.
-- Kepemilikan.
-- Kelas fasilitas.
-- Tipe dan jenis rumah sakit.
+Direktori rumah sakit rujukan yang memuat kode, nama, alamat, nomor telepon, kepemilikan, kelas, tipe, dan jenis fasilitas.
 
 Pengguna dapat melakukan pencarian dan penyaringan berdasarkan kelas rumah sakit.
 
 ## 4.4 Layanan WMS/WFS
 
-Halaman interoperabilitas menyediakan informasi endpoint OGC yang dapat digunakan oleh aplikasi lain.
+Menyediakan layanan interoperabilitas geospasial melalui standar OGC.
 
-| Layanan | Fungsi |
+| Operasi | Fungsi |
 |---|---|
-| WMS | Menyajikan layer sebagai gambar peta |
-| WFS | Menyediakan fitur geospasial beserta atributnya |
-| GetCapabilities | Menampilkan informasi kemampuan layanan |
+| GetCapabilities | Informasi kemampuan layanan |
 | GetMap | Menghasilkan gambar peta |
-| DescribeFeatureType | Menampilkan struktur atribut layer |
-| GetFeature | Mengambil objek geografis beserta atributnya |
+| DescribeFeatureType | Menampilkan struktur atribut |
+| GetFeature | Mengambil fitur beserta atribut dan geometri |
 
 ## 4.5 Halaman Tentang
 
-Memuat informasi mengenai proyek, sumber data, metadata, fungsi analisis PostGIS, serta dokumentasi sistem.
+Memuat informasi proyek, sumber data, metadata, fungsi analisis PostGIS, serta dokumentasi sistem.
 
 # 5. Application Interface
 
-Tangkapan layar berikut dapat digunakan untuk mendokumentasikan implementasi aplikasi. Pastikan seluruh gambar tersedia dalam direktori repository sebelum menggunakan tautannya.
+GeoMedis Surabaya memiliki lima halaman aplikasi yang saling terintegrasi. Setiap halaman dirancang untuk memenuhi kebutuhan pengguna dalam mengakses informasi fasilitas kesehatan dan melakukan analisis spasial.
 
-### 5.1 Main Map — Rute Layanan Kesehatan
+| No. | Halaman | Alamat | Fungsi Utama |
+|---|---|---|---|
+| 1 | Rute Layanan Kesehatan | `/peta` | Peta interaktif, pencarian rumah sakit, routing, dan analisis radius |
+| 2 | Persebaran Layanan | `/dashboard` | Dashboard distribusi rumah sakit dan klasifikasi zona |
+| 3 | Katalog Rumah Sakit | `/katalog` | Direktori dan penyaringan rumah sakit |
+| 4 | Layanan WMS/WFS | `/wms-wfs` | Informasi endpoint dan interoperabilitas OGC |
+| 5 | Tentang | `/tentang` | Profil proyek, metadata, dan informasi analisis |
 
-![Peta utama GeoMedis](gambar_untuk_readme/1_peta-utama.png)
+## 5.1 Main Map — Rute Layanan Kesehatan
 
-*Gambar 1. Halaman utama peta interaktif GeoMedis Surabaya.*
+Halaman utama menyediakan visualisasi jaringan jalan, rumah sakit, batas administrasi, jalur rel, dan titik bottleneck.
 
-### 5.2 Dashboard Persebaran Layanan
+Komponen utama:
 
-![Dashboard GeoMedis](gambar_untuk_readme/3_dashboard.png)
+- Kontrol layer untuk mengatur visibilitas data spasial.
+- Pilihan basemap.
+- Penentuan lokasi asal.
+- Pencarian rumah sakit.
+- Hasil perhitungan rute OSRM.
+- Informasi waktu tempuh dan prioritas.
+- Ekspor peta kartografi PDF.
 
-*Gambar 2. Dashboard ketimpangan persebaran rumah sakit pada 31 kecamatan.*
+## 5.2 Dashboard Persebaran Layanan
 
-### 5.3 Katalog Rumah Sakit
+Menyajikan hasil analisis distribusi rumah sakit pada 31 kecamatan.
 
-![Katalog rumah sakit](gambar_untuk_readme/4_katalog.png)
+Informasi yang ditampilkan mencakup kode kecamatan, nama kecamatan, luas wilayah, jumlah rumah sakit, dan klasifikasi zona.
 
-*Gambar 3. Direktori rumah sakit rujukan beserta fitur penyaringan.*
+## 5.3 Katalog Rumah Sakit
 
-### 5.4 Layanan WMS dan WFS
+Menyediakan direktori 68 rumah sakit rujukan dengan fitur pencarian, filter kelas, serta informasi atribut fasilitas kesehatan.
 
-![Halaman layanan OGC](gambar_untuk_readme/5_wms-wfs.png)
+## 5.4 Layanan WMS dan WFS
 
-*Gambar 4. Halaman dokumentasi layanan interoperabilitas geospasial.*
+Menyediakan informasi endpoint layanan geospasial serta contoh akses data melalui standar OGC.
 
-### 5.5 Integrasi QGIS Desktop
+## 5.5 Integrasi QGIS Desktop
 
-![Integrasi QGIS](gambar_untuk_readme/6_qgis.png)
-
-*Gambar 5. Contoh integrasi layanan GeoMedis pada QGIS Desktop. Gunakan screenshot pengujian aktual.*
-
-### 5.6 Peta Kartografi A3
-
-![Peta kartografi](gambar_untuk_readme/7_peta-a3.png)
-
-*Gambar 6. Keluaran peta kartografi GeoMedis Surabaya dalam format PDF.*
+Layanan WMS dan WFS dapat digunakan sebagai sumber data eksternal pada QGIS Desktop untuk visualisasi, pengambilan fitur, dan pemeriksaan atribut.
 
 # 6. Study Area
 
 Wilayah penelitian adalah Kota Surabaya, Provinsi Jawa Timur, dengan unit analisis sebanyak 31 kecamatan.
 
-Pemilihan wilayah didasarkan pada:
-- Kebutuhan informasi persebaran fasilitas kesehatan.
-- Perbedaan jumlah rumah sakit antar-kecamatan.
-- Kompleksitas jaringan transportasi perkotaan.
-- Keberadaan perlintasan kereta api sebidang.
-- Ketersediaan sumber data geospasial.
+Pemilihan wilayah didasarkan pada kebutuhan informasi persebaran fasilitas kesehatan, perbedaan jumlah rumah sakit antarwilayah, kompleksitas jaringan transportasi perkotaan, keberadaan perlintasan kereta api sebidang, serta ketersediaan data geospasial.
 
 # 7. Spatial Dataset
 
@@ -239,9 +236,9 @@ Pemilihan wilayah didasarkan pada:
 | DS04 | Jaringan jalan | MultiLineString | 8.624 setelah QA | BIG dan OSM |
 | DS05 | Jalur rel KA | MultiLineString | 120 | BIG / RBI 1:25.000 |
 
-**Catatan jumlah fitur jaringan jalan:** data awal memiliki 8.626 fitur. Dua geometri kosong dihapus dalam proses QA sehingga jumlah aktual database operasional menjadi 8.624 fitur.
+**Catatan jaringan jalan:** data awal berjumlah 8.626 fitur. Dua geometri kosong dihapus pada proses QA sehingga jumlah pada database operasional menjadi 8.624 fitur.
 
-## 7.2 Spatial Reference System
+## 7.2 Coordinate Reference System
 
 | Parameter | Nilai |
 |---|---|
@@ -259,7 +256,7 @@ Transformasi koordinat dilakukan agar operasi pengukuran jarak, panjang, dan lua
 - OpenStreetMap — informasi titik perlintasan sebidang dan atribut jaringan jalan.
 - Badan Informasi Geospasial — data batas administrasi, jaringan jalan, dan jalur rel.
 
-Metadata dan rincian sumber data dapat diperiksa pada `metadata.csv` dan `sumber_data.csv`.
+Metadata dan rincian sumber data tersedia pada `metadata.csv` dan `sumber_data.csv`.
 
 # 8. Spatial Database Design
 
@@ -281,6 +278,7 @@ Seluruh tabel spasial menggunakan primary key, kolom geometri, dan indeks GiST s
 ## 8.2 Spatial Indexing
 
 Indeks GiST digunakan untuk mendukung efisiensi kueri spasial, terutama operasi:
+
 - `ST_Intersects`
 - `ST_DWithin`
 - `ST_Distance`
@@ -307,7 +305,7 @@ Hasil penghitungan jumlah fasilitas digunakan untuk mengklasifikasikan ketersedi
 
 Pencarian rumah sakit di sekitar lokasi pengguna dilakukan menggunakan `ST_DWithin`, sedangkan jarak dihitung menggunakan `ST_Distance`.
 
-Radius pencarian yang digunakan adalah 5 km.
+Radius pencarian rumah sakit adalah 5 km.
 
 ## 9.3 Bottleneck Analysis
 
@@ -321,15 +319,13 @@ Perhitungan rute menggunakan OSRM melalui jaringan jalan.
 
 Sistem memilih kandidat rumah sakit berdasarkan jarak awal, kemudian menggunakan matriks OSRM untuk memperkirakan waktu perjalanan.
 
-Model waktu tempuh:
+Model estimasi waktu tempuh:
 
 ```text
 Waktu tempuh =
 (Durasi OSRM × Faktor Jam Sibuk × Faktor Hujan)
 + Penalti Perlintasan
 ```
-
-Parameter model:
 
 | Parameter | Nilai |
 |---|---:|
@@ -343,6 +339,16 @@ Jam sibuk yang digunakan adalah 06.30–09.00 dan 16.00–19.30 WIB.
 
 Penalti tersebut merupakan asumsi pemodelan, bukan pengukuran tundaan aktual di lapangan.
 
+## 9.5 Hospital Priority Classification
+
+| Waktu tempuh | Kelas prioritas |
+|---|---|
+| ≤ 12 menit | P1 — Terdekat |
+| > 12–25 menit | P2 — Dekat |
+| > 25–40 menit | P3 — Sedang |
+| > 40–55 menit | P4 — Jauh |
+| > 55 menit | P5 — Kritis |
+
 # 10. Technology Stack
 
 | Lapisan | Teknologi | Kegunaan |
@@ -353,7 +359,7 @@ Penalti tersebut merupakan asumsi pemodelan, bukan pengukuran tundaan aktual di 
 | Database | PostgreSQL 15 | Manajemen data |
 | Spatial Extension | PostGIS | Analisis geospasial |
 | Database GUI | pgAdmin 4 | Administrasi database |
-| Geospatial Server | GeoServer 3.0.x | Publikasi OGC lokal |
+| Geospatial Server | GeoServer | Publikasi OGC lokal |
 | Routing | OSRM | Estimasi rute |
 | Weather | Open-Meteo | Informasi cuaca |
 | GIS Client | QGIS Desktop | Pengujian layanan |
@@ -400,11 +406,7 @@ SHINY FOR PHYTON/
 │   └── checklist_penyerahan.md
 │
 ├── 06. UJI GEOSERVER/
-│   ├── uji_kinerja_geoserver.py
-│   └── hasil_kinerja.csv
-│
-├── gambar_untuk_readme/
-│   └── Screenshot aplikasi
+│   └── Skrip dan bukti pengujian
 │
 ├── app.py
 ├── main.py
@@ -417,19 +419,19 @@ SHINY FOR PHYTON/
 └── README.md
 ```
 
-Struktur tersebut merupakan gambaran organisasi proyek. Nama file dan folder mengikuti versi aktual yang tersedia di repository.
+Nama berkas dan struktur direktori mengikuti versi aktual yang tersedia pada repository.
 
 # 12. Installation and Setup
 
 ## 12.1 System Requirements
 
-Sebelum instalasi, siapkan:
-- Python 3.11 atau sesuai konfigurasi proyek.
+Persyaratan:
+- Python 3.11 atau versi sesuai konfigurasi proyek.
 - PostgreSQL dan PostGIS.
 - Git.
 - Koneksi internet.
 - QGIS Desktop untuk pengujian interoperabilitas.
-- GeoServer lokal jika ingin menguji publikasi GeoServer secara mandiri.
+- GeoServer lokal apabila ingin melakukan pengujian publikasi GeoServer secara mandiri.
 
 ## 12.2 Clone Repository
 
@@ -438,7 +440,7 @@ git clone https://github.com/aishaclrss/GeoMedis-Surabaya.git
 cd GeoMedis-Surabaya
 ```
 
-Masuk ke folder proyek jika source code berada di subdirektori:
+Jika kode aplikasi berada di dalam subdirektori:
 
 ```bash
 cd "SHINY FOR PHYTON"
@@ -471,7 +473,7 @@ pip install -r requirements.txt
 
 Buat file `.env` berdasarkan `.env.example`.
 
-Contoh konfigurasi lokal:
+Contoh konfigurasi:
 
 ```env
 PGHOST=localhost
@@ -491,20 +493,20 @@ Urutan persiapan database:
 
 1. Buat database `geomedis_surabaya`.
 2. Aktifkan ekstensi PostGIS.
-3. Jalankan `01_aktivasi_postgis.sql`.
-4. Jalankan `02_tabel_dan_indeks.sql`.
-5. Jalankan `04_views_functions.sql`.
+3. Jalankan SQL aktivasi PostGIS.
+4. Jalankan SQL pembuatan tabel dan indeks.
+5. Jalankan SQL fungsi dan view.
 6. Impor dataset dari folder `01. DATA`.
 7. Periksa jumlah fitur, metadata, dan validitas geometri.
-8. Jalankan `qa_akhir.sql`.
+8. Jalankan QA akhir.
 
-Contoh perintah:
+Contoh perintah impor:
 
 ```powershell
 python "03. SCRIPT\01_Program.py" --import-postgis
 ```
 
-Pastikan konfigurasi koneksi PostgreSQL sudah tersedia sebelum impor.
+Pastikan konfigurasi koneksi PostgreSQL tersedia sebelum proses impor dilakukan.
 
 ## 12.7 Run Application
 
@@ -518,15 +520,13 @@ Setelah server aktif, buka alamat lokal yang ditampilkan pada terminal, umumnya:
 http://127.0.0.1:8000
 ```
 
-# 13. OGC Services and API Documentation
+# 13. OGC Services and REST API
 
 ## 13.1 Public OGC Endpoints
 
-**Application URL**
+**GeoMedis WebGIS**
 
-```text
 https://azelsva-geomedicsurabaya.share.connect.posit.cloud/
-```
 
 **WMS Endpoint**
 
@@ -540,15 +540,13 @@ https://azelsva-geomedicsurabaya.share.connect.posit.cloud/geoserver/Geomedis/wm
 https://azelsva-geomedicsurabaya.share.connect.posit.cloud/geoserver/Geomedis/wfs
 ```
 
-## 13.2 WMS Request
-
-Contoh GetCapabilities:
+## 13.2 WMS GetCapabilities
 
 ```text
 ?service=WMS&request=GetCapabilities
 ```
 
-Contoh GetMap menggunakan parameter layanan WMS:
+## 13.3 WMS GetMap
 
 ```text
 service=WMS
@@ -562,15 +560,13 @@ height=600
 format=image/png
 ```
 
-## 13.3 WFS Request
-
-Contoh GetCapabilities:
+## 13.4 WFS GetCapabilities
 
 ```text
 ?service=WFS&request=GetCapabilities
 ```
 
-Contoh GetFeature:
+## 13.5 WFS GetFeature
 
 ```text
 service=WFS
@@ -580,7 +576,7 @@ typeNames=Geomedis:rumah_sakit
 outputFormat=application/json
 ```
 
-## 13.4 REST API
+## 13.6 REST API
 
 | Endpoint | Metode | Kegunaan |
 |---|---|---|
@@ -594,15 +590,13 @@ outputFormat=application/json
 | `/api/export/dataset/{layer}` | GET | Ekspor dataset GeoJSON |
 | `/api/export/pdf` | GET | Ekspor peta kartografi A3 |
 
-Parameter permintaan harus mengikuti definisi endpoint pada source code dan dokumentasi layanan.
+Parameter permintaan mengikuti definisi endpoint pada source code dan dokumentasi layanan.
 
 # 14. Testing and Quality Assurance
 
-Pengujian dilakukan untuk memastikan bahwa aplikasi, basis data, dan layanan geospasial berfungsi sesuai rancangan.
-
 ## 14.1 Functional Testing
 
-Pengujian mencakup:
+Pengujian meliputi:
 - Navigasi seluruh halaman.
 - Pencarian rumah sakit.
 - Penentuan lokasi pengguna.
@@ -631,22 +625,21 @@ QA akhir menggunakan sembilan indikator:
 
 Target pemeriksaan adalah seluruh indikator berstatus `OK`.
 
-Pengujian perlu dilakukan pada database utama dan database hasil restore.
+Pengujian dilakukan pada basis data utama dan basis data hasil restore.
 
 ## 14.3 Usability Testing — SUS
 
 Evaluasi usability menggunakan System Usability Scale (SUS).
 
-Prosedur pengujian:
+Prosedur:
 1. Melibatkan minimal tiga penguji di luar kelompok.
 2. Memberikan lima skenario tugas.
 3. Mencatat keberhasilan setiap tugas.
 4. Mencatat waktu penyelesaian.
-5. Mengumpulkan jawaban sepuluh pernyataan SUS.
-6. Menghitung skor masing-masing penguji dan rata-ratanya.
+5. Mengumpulkan sepuluh jawaban SUS.
+6. Menghitung skor masing-masing penguji dan rata-rata.
 
-Rumus SUS:
-
+Perhitungan:
 - Butir ganjil: skor jawaban dikurangi 1.
 - Butir genap: 5 dikurangi skor jawaban.
 - Total kontribusi dikalikan 2,5.
@@ -655,10 +648,7 @@ Skor berada pada skala 0–100 dan bukan persentase keberhasilan tugas.
 
 ## 14.4 OGC Performance Testing
 
-Pengujian dilakukan terhadap:
-
-- WMS GetMap.
-- WFS GetFeature.
+Pengujian dilakukan terhadap WMS GetMap dan WFS GetFeature.
 
 Setiap layer diuji sepuluh kali untuk memperoleh:
 - Jumlah request.
@@ -670,7 +660,7 @@ Setiap layer diuji sepuluh kali untuk memperoleh:
 
 Hasil pengujian dicatat dalam `hasil_kinerja.csv`.
 
-Pengujian sebelum dan sesudah optimasi hanya dapat dibandingkan jika parameter, layer, BBOX, dan kondisi pengujian setara.
+Pengujian sebelum dan sesudah optimasi hanya dapat dibandingkan apabila parameter, layer, BBOX, dan kondisi pengujian setara.
 
 ## 14.5 IIG Readiness Evaluation
 
@@ -688,11 +678,9 @@ Hasil akhir didokumentasikan dalam `evaluasi_kesiapan_iig.csv`.
 
 # 15. Backup and Disaster Recovery
 
-Keberlanjutan sistem didukung oleh mekanisme pencadangan dan pemulihan data.
-
 ## 15.1 PostgreSQL Backup
 
-Contoh backup dalam format custom:
+Contoh backup format custom:
 
 ```bash
 pg_dump -Fc -d geomedis_surabaya -f backup.dump
@@ -734,7 +722,7 @@ Hasil analisis awal GeoMedis Surabaya menunjukkan:
 | Segmen jaringan jalan setelah QA | 8.624 |
 | Segmen jalur rel | 120 |
 
-Kecamatan dengan kategori Risiko Tinggi merupakan kecamatan yang tidak memiliki rumah sakit dalam klasifikasi berdasarkan jumlah fasilitas.
+Kecamatan dengan kategori Risiko Tinggi merupakan kecamatan yang tidak memiliki rumah sakit berdasarkan klasifikasi jumlah fasilitas.
 
 Kecamatan Wonokromo memiliki jumlah rumah sakit terbanyak, yaitu delapan unit.
 
@@ -745,11 +733,10 @@ Hasil tersebut menggambarkan distribusi fasilitas berdasarkan jumlah unit, bukan
 ## 17.1 Limitations
 
 Beberapa keterbatasan sistem:
-
 1. Klasifikasi zona masih didasarkan pada jumlah rumah sakit.
-2. Kapasitas tempat tidur dan kepadatan penduduk belum dimasukkan ke dalam klasifikasi.
+2. Kapasitas tempat tidur dan kepadatan penduduk belum dimasukkan.
 3. Faktor jam sibuk, hujan, dan penalti perlintasan merupakan parameter pemodelan yang belum dikalibrasi dengan survei lapangan.
-4. Akurasi rute bergantung pada kualitas jaringan jalan dan ketersediaan layanan OSRM.
+4. Akurasi rute bergantung pada kualitas jaringan jalan dan ketersediaan OSRM.
 5. Informasi cuaca bergantung pada layanan Open-Meteo.
 6. Pembaruan data membutuhkan proses pengumpulan dan validasi ulang.
 
@@ -792,7 +779,7 @@ Kode program proyek menggunakan lisensi yang tercantum dalam berkas `LICENSE`.
 
 Penggunaan kembali dataset wajib memperhatikan ketentuan masing-masing penyedia data:
 
-- Kementerian Kesehatan Republik Indonesia.
+- Kementerian Kesehatan RI.
 - OpenStreetMap Contributors (ODbL).
 - Badan Informasi Geospasial / Ina-Geoportal.
 - Esri dan penyedia basemap lainnya sesuai ketentuan penggunaan.
